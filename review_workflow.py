@@ -18,7 +18,6 @@ def llm_invoke(prompt: str) -> str:
         pad_token_id=generator.tokenizer.eos_token_id,
     )
     full_text = result[0]["generated_text"]
-    # pipeline() returns prompt + completion concatenated -> strip the prompt back off
     return full_text[len(prompt):].strip()
 
 
@@ -111,7 +110,7 @@ graph.add_edge("negative_response", END)
 
 workflow = graph.compile()
 
-# Run
+
 if __name__ == "__main__":
     result = workflow.invoke({
         "review": "App keeps freezing and login not working"
